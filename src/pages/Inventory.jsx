@@ -16,7 +16,7 @@ import "./Inventory.css";
 function Inventory({ user }) {
   const isWorker = user?.role !== "admin";
   const navigate = useNavigate();
-  const videoRef = useRef(null);
+  const videoRef = useRef(null);ff
   const canvasRef = useRef(null);
   const fileInputRef = useRef(null);
 
@@ -909,7 +909,7 @@ function Inventory({ user }) {
                             fill="#0f172a"
                             fontWeight="900"
                           >
-                            ${(total / 1000).toFixed(1)}k
+                            ${((Number(total / 1000) || 0)).toFixed(1)}k
                           </text>
                         </svg>
                         <div
@@ -2320,7 +2320,7 @@ function Inventory({ user }) {
                               fontWeight: 600,
                             }}
                           >
-                            ${(item.cost || 0).toFixed(2)}
+                            ${(Number(item.cost) || 0).toFixed(2)}
                           </td>
                           <td
                             style={{
@@ -2329,7 +2329,7 @@ function Inventory({ user }) {
                               color: "var(--text-primary)",
                             }}
                           >
-                            ${((item.stock || 0) * (item.cost || 0)).toFixed(2)}
+                            ${(Number((item.stock || 0) * (item.cost || 0)) || 0).toFixed(2)}
                           </td>
                           <td style={{ textAlign: "center", paddingRight: "32px" }}>
                             {!isWorker && (
