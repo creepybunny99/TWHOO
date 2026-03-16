@@ -1,0 +1,68 @@
+.weather-widget-premium {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 20px !important;
+  border-radius: 20px !important;
+  min-width: 180px;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.3s ease;
+}
+
+.weather-widget-premium:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.weather-main-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.weather-icon-large {
+  font-size: 1.8rem;
+}
+
+.weather-text-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.weather-location {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}
+
+.weather-temp {
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.weather-details-row {
+  display: flex;
+  gap: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 8px;
+}
+
+.weather-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.55rem;
+  font-weight: 800;
+  opacity: 0.4;
+}
+
+.stat-value {
+  font-size: 0.75rem;
+  font-weight: 700;
+}

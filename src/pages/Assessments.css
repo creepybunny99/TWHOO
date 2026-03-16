@@ -1,0 +1,124 @@
+/* Assessments page styling */
+.assessments-page {
+  padding: 20px;
+  background: #f6f8fb;
+  min-height: 100vh;
+  font-family: Inter, Arial, sans-serif;
+}
+
+/* Do NOT override .pg-header here — use global Layout.css version */
+
+.assessments-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  border: 1px solid #e9eef5;
+  display: flex;
+  flex-direction: column;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #64748b;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  letter-spacing: .06em;
+}
+
+/* Fix: textarea must stay inside the card */
+.rs-input.large {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #fcfcfc;
+  font-size: 14px;
+  min-height: 180px;
+  box-sizing: border-box; /* Critical */
+  resize: vertical;
+  max-width: 100%;
+  display: block;
+  margin: 0;
+  outline: none;
+  transition: all 0.2s;
+  color: #1e293b;
+  font-family: inherit;
+}
+
+.rs-input.large:focus {
+  border-color: #bef264;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(190, 242, 100, 0.15);
+}
+
+.photo-dropzone {
+  border: 2px dashed #d1d5db;
+  border-radius: 12px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: copy;
+  color: #64748b;
+}
+
+.photo-grid {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.thumb {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.assess-bottom {
+  margin-top: 16px;
+  border-radius: 12px;
+}
+
+.permit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 4px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.cta-save {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #0b6623;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0,0,0,.15);
+}
+
+@media (max-width: 1024px) {
+  .assessments-grid { grid-template-columns: 1fr; }
+}

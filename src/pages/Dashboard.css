@@ -1,0 +1,654 @@
+/* 
+  ✨ PREMIUM HUB - CLEAN PROFESSIONAL DESIGN
+  Replaces the aggressive "Mission Control" look.
+*/
+
+:root {
+  --hub-bg: #f8f9fa;
+  --hub-card: #ffffff;
+  --hub-primary: #bef264;
+  --hub-primary-hover: #a3d64d;
+  --hub-text: #1a1a1a;
+  --hub-text-muted: #64748b;
+  --hub-border: rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-container {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  padding: 20px;
+  color: #1a1a1a;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+/* ── New 3-Column Header Bar ── */
+.dashboard-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: 14px;
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  gap: 16px;
+}
+
+.dash-header-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+}
+
+.dash-header-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.dash-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 180px;
+  justify-content: flex-end;
+}
+
+.dash-status-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #f8f9fa;
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.dash-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dash-pill-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.dash-pill-value {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #1a1a1a;
+}
+
+.dash-system-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-theme="dark"] .dashboard-top-bar {
+  background: #1a1d27;
+  border-color: rgba(255,255,255,0.07);
+}
+
+[data-theme="dark"] .dash-status-pill {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.08);
+}
+
+[data-theme="dark"] .dash-pill-value {
+  color: #e2e8f0;
+}
+
+
+.pg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.pg-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.3px;
+  color: #1a1a1a;
+}
+
+.pg-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.premium-metric-card {
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-metric-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  border-color: var(--hub-primary);
+}
+
+.metric-label-caps {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--hub-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.metric-value-large {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+/* Launchpad */
+.quick-launch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.launch-card {
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.launch-card:hover {
+  background: #f1f5f9;
+  border-color: var(--hub-primary);
+}
+
+.launch-icon-box {
+  width: 38px;
+  height: 38px;
+  background: #f1f5f9;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* ── Dashboard Grid Layout ── */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+  .agent-sidebar {
+    max-width: 700px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+/* ── Sidebar Agent Redesign ── */
+.agent-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 24px;
+}
+
+.tactical-briefing-panel {
+  background: #111827; /* Deep midnight */
+  border: 1px solid rgba(190, 242, 100, 0.2);
+  border-radius: 20px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.briefing-header {
+  padding: 24px;
+  background: linear-gradient(to bottom, rgba(190, 242, 100, 0.1), transparent);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.status-indicator {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #111827;
+}
+
+.status-indicator.online {
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+.briefing-title-area {
+  display: flex;
+  flex-direction: column;
+}
+
+.briefing-label {
+  font-size: 0.65rem;
+  font-weight: 900;
+  color: #bef264;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.briefing-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.briefing-content {
+  padding: 24px;
+}
+
+.briefing-message-container {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.briefing-message {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+.briefing-message strong {
+  color: #bef264;
+  font-weight: 800;
+}
+
+.btn-briefing-action {
+  width: 100%;
+  padding: 14px;
+  background: #bef264;
+  color: #000000;
+  border: none;
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-briefing-action:hover {
+  background: #d9f99d;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(190, 242, 100, 0.2);
+}
+
+.btn-briefing-action .btn-glow {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: 0.5s;
+}
+
+.btn-briefing-action:hover .btn-glow {
+  left: 100%;
+}
+
+/* ── Legacy Compat ── */
+.stitch-insight-pill {
+  background: var(--hub-primary);
+  color: #1a1a1a;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+/* ── Tactical Operations Command HUD ── */
+.tactical-container {
+  background: #020617;
+  border: 1px solid rgba(173, 255, 47, 0.2);
+  border-radius: 24px;
+  overflow: hidden;
+  margin-top: 40px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.tactical-hud-header {
+  height: 70px;
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 2px solid rgba(173, 255, 47, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.hud-main-title {
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 0;
+  color: #fff;
+}
+
+.hud-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.pulse-dot-green {
+  width: 8px;
+  height: 8px;
+  background: #adff2f;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #adff2f;
+  animation: hud-pulse 1.5s infinite;
+}
+
+@keyframes hud-pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.hud-status-text {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #adff2f;
+  letter-spacing: 1px;
+}
+
+.hud-center-metrics {
+  display: flex;
+  gap: 40px;
+}
+
+.hud-mini-metric {
+  text-align: center;
+}
+
+.mini-label {
+  display: block;
+  font-size: 0.55rem;
+  font-weight: 900;
+  color: #64748b;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.mini-value {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+.hud-btn-icon {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tactical-monitor-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  height: 550px;
+  background: #000;
+}
+
+.map-view-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.map-overlay-fx {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+  background-size: 100% 4px;
+  z-index: 400;
+  opacity: 0.1;
+}
+
+.map-coordinate-readout {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  background: rgba(0,0,0,0.6);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: #adff2f;
+  z-index: 401;
+}
+
+.fleet-sidebar {
+  background: #0f172a;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.sidebar-sub-header {
+  padding: 15px 20px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #64748b;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.count-pill {
+  background: rgba(173, 255, 47, 0.1);
+  color: #adff2f;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.fleet-unit-list {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fleet-unit-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fleet-unit-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.fleet-unit-card.active {
+  border-left: 3px solid #adff2f;
+  background: rgba(173, 255, 47, 0.05);
+}
+
+.unit-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.status-blip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.status-blip.moving {
+  background: #adff2f;
+  box-shadow: 0 0 8px #adff2f;
+  animation: hud-pulse 2s infinite;
+}
+
+.unit-name {
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: #fff;
+}
+
+.unit-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.unit-track-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 6px;
+  background: rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  color: #60a5fa;
+  border-radius: 4px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tactical-action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-tactical-hud {
+  background: #0f172a;
+  border: none;
+  padding: 15px;
+  color: #94a3b8;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.btn-tactical-hud:hover {
+  background: #1e293b;
+  color: #fff;
+}
+
+.hud-icon {
+  font-size: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .tactical-monitor-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .map-view-container {
+    height: 400px;
+  }
+  .fleet-sidebar {
+    height: 300px;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .tactical-action-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

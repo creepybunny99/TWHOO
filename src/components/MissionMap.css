@@ -1,0 +1,94 @@
+.mission-map-container {
+  width: 100%;
+  height: 480px;
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: var(--shadow-lg);
+  margin-top: 24px;
+}
+
+.mission-map-overlay {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.map-status-pill {
+  background: black;
+  color: var(--primary-color);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.map-pulse {
+  width: 8px;
+  height: 8px;
+  background: var(--primary-color);
+  border-radius: 50%;
+  animation: mapPulse 1.5s infinite;
+}
+
+@keyframes mapPulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* Leaflet Customizations */
+.leaflet-container {
+  background: #f1f5f9 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(15, 23, 42, 0.95) !important;
+  color: white !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.leaflet-popup-tip {
+  background: rgba(15, 23, 42, 0.95) !important;
+}
+
+.map-popup-card {
+  padding: 8px;
+  min-width: 180px;
+}
+
+.map-popup-card h4 {
+  margin: 0 0 4px 0;
+  font-size: 1rem;
+  color: var(--primary-color);
+}
+
+.map-popup-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.map-popup-status {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 40px;
+  background: rgba(255,255,255,0.1);
+}
+
+/* ── DARK MODE ── */
+[data-theme="dark"] .mission-map-container {
+  border-color: rgba(255, 255, 255, 0.05);
+}

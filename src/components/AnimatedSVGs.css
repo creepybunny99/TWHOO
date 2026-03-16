@@ -1,0 +1,152 @@
+@keyframes svg-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.svg-animate-spin {
+  animation: svg-spin 4s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes svg-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+.svg-animate-pulse {
+  animation: svg-pulse 2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes svg-flow {
+  0% {
+    stroke-dashoffset: 60;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.svg-flow-path {
+  stroke-dasharray: 20;
+  animation: svg-flow 3s linear infinite;
+}
+
+@keyframes svg-bob {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.svg-shield-bob {
+  animation: svg-bob 2s ease-in-out infinite;
+}
+
+@keyframes svg-fly {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(2px, -2px) scale(1.05);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.svg-animate-fly {
+  animation: svg-fly 2s ease-in-out infinite;
+}
+.svg-animate-fly:active .svg-thrust-color {
+  fill: currentColor;
+  opacity: 0.5;
+}
+
+@keyframes svg-radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.svg-radar-container {
+  overflow: visible;
+}
+.svg-radar-sweep {
+  transform-origin: 12px 12px;
+  animation: svg-radar-sweep 3s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes svg-shake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes svg-sweep-fall {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+.svg-animate-shake-hover:hover {
+  animation: svg-shake 0.4s ease-in-out infinite;
+}
+.svg-animate-shake-hover:hover .svg-sweep-line-1 {
+  animation: svg-sweep-fall 0.4s infinite alternate;
+}
+.svg-animate-shake-hover:hover .svg-sweep-line-2 {
+  animation: svg-sweep-fall 0.4s infinite alternate 0.2s;
+}
+
+@keyframes svg-search-bounce {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-1px, -1px);
+  }
+}
+.svg-search-bounce {
+  animation: svg-search-bounce 2s ease-in-out infinite;
+}
+.svg-search-glass {
+  transition: r 0.3s ease;
+}
+.svg-search-bounce:hover .svg-search-glass {
+  r: 9;
+}
